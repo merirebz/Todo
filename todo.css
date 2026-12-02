@@ -1,6 +1,6 @@
 
 :root {
-    --bg: #fff0f6;
+    --bg: #3e2831;
     --card: #ffffff;
     --ink: #9d6991;
     --mute: #9a6f8c;
@@ -15,7 +15,7 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Dark Mode */
+
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --bg: #2a1624;
@@ -42,7 +42,7 @@
     --onacc: #3a0f28;
 }
 
-/* Global */
+
 * {
     box-sizing: border-box;
 }
@@ -76,7 +76,7 @@ h1 {
     text-transform: capitalize;
 }
 
-/* Cards */
+
 .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -119,7 +119,7 @@ h1 {
     font-weight: 600;
 }
 
-/* Forms */
+
 form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -161,7 +161,7 @@ button {
     cursor: pointer;
 }
 
-/* Buttons */
+
 .chip,
 .ghost {
     background: transparent;
@@ -181,7 +181,7 @@ button {
     font-weight: 700;
 }
 
-/* Tools */
+
 .tools {
     display: flex;
     gap: 8px;
@@ -213,7 +213,7 @@ button {
     border-color: var(--ink);
 }
 
-/* Task List */
+
 ul {
     list-style: none;
     margin: 0;
@@ -294,7 +294,7 @@ li.edit input {
     padding: 28px 0;
 }
 
-/* Toast */
+
 #toast {
     position: fixed;
     left: 50%;
@@ -322,7 +322,7 @@ li.edit input {
     font-weight: 700;
 }
 
-/* Animations */
+
 .fx {
     position: fixed;
     pointer-events: none;
@@ -359,7 +359,7 @@ li.new {
     animation: pop .35s ease-out;
 }
 
-/* Falling Petals */
+
 .petal {
     position: fixed;
     top: -30px;
@@ -380,7 +380,7 @@ li.new {
     }
 }
 
-/* Responsive & Reduced Motion */
+
 @media (prefers-reduced-motion: reduce) {
     .bar i {
         transition: none;
