@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Tasks</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./todo.css">
+</head>
+<body>
+<main>
+<h1>My Tasks 🌸</h1>
+<p class="date" id="today"></p>
+
+<div class="card prog">
+<b id="pt"></b>
+<div class="bar" role="progressbar" aria-label="Progress"></div>
+<i id="pb"></i>
+<div class="nums">
+<span id="sTodo"></span>
+<span id="sToday"></span>
+<span class="late" id="sLate"></span>
+</div>
+</div>
+
+<form class="card" id="f">
+<input class="t" id="title" placeholder="New task" required aria-label="Task">
+
+<div class="chips">
+<button type="button" class="chip" data-d="0">Today</button>
+<button type="button" class="chip" data-d="1">Tomorrow</button>
+<button type="button" class="chip" data-d="w">Next Monday</button>
+</div>
+
+<input type="date" id="due" aria-label="Due date">
+<button class="add">Add Task</button>
+</form>
+
+<div class="tools">
+<input type="search" id="q" placeholder="Search tasks" aria-label="Search">
+</div>
+
+<div class="filters" id="filters"></div>
+<ul id="list" style="margin-top:12px"></ul>
+</main>
+
+<div id="toast" role="status">
+<span>Task deleted</span>
+<button id="undo">Undo</button>
+</div>
+
+<script src="./todo.js"></script>
+</body>
+</html>
