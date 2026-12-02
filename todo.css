@@ -1,36 +1,6 @@
 
 :root {
-    --bg: #3e2831;
-    --card: #ffffff;
-    --ink: #9d6991;
-    --mute: #9a6f8c;
-    --line: #f7cfe2;
-    --accent: #e0559a;
-    --late: #d63a6a;
-    --lilac: #a77be0;
-    --onacc: #ffffff;
-
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --bg: #2a1624;
-        --card: #381d2f;
-        --ink: #ffe6f1;
-        --mute: #d9a5c3;
-        --line: #5a2e4a;
-        --accent: #ff7ab8;
-        --late: #ff8aa8;
-        --lilac: #c4a1f2;
-        --onacc: #3a0f28;
-    }
-}
-
-:root[data-theme="dark"] {
+    /* SAME COLORS ON PHONE AND LAPTOP */
     --bg: #2a1624;
     --card: #381d2f;
     --ink: #ffe6f1;
@@ -40,15 +10,18 @@
     --late: #ff8aa8;
     --lilac: #c4a1f2;
     --onacc: #3a0f28;
-}
 
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
 
 * {
     box-sizing: border-box;
 }
 
 html {
-    color-scheme: light dark;
+    color-scheme: dark;
 }
 
 body {
@@ -75,7 +48,6 @@ h1 {
     margin: 2px 0 18px;
     text-transform: capitalize;
 }
-
 
 .card {
     background: var(--card);
@@ -119,7 +91,6 @@ h1 {
     font-weight: 600;
 }
 
-
 form {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -152,6 +123,11 @@ input {
     min-width: 0;
 }
 
+input::placeholder {
+    color: var(--mute);
+    opacity: .65;
+}
+
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -160,7 +136,6 @@ input {
 button {
     cursor: pointer;
 }
-
 
 .chip,
 .ghost {
@@ -181,6 +156,10 @@ button {
     font-weight: 700;
 }
 
+.add:hover,
+.ok:hover {
+    opacity: .85;
+}
 
 .tools {
     display: flex;
@@ -212,7 +191,6 @@ button {
     color: var(--bg);
     border-color: var(--ink);
 }
-
 
 ul {
     list-style: none;
@@ -294,7 +272,6 @@ li.edit input {
     padding: 28px 0;
 }
 
-
 #toast {
     position: fixed;
     left: 50%;
@@ -321,7 +298,6 @@ li.edit input {
     padding: 6px 14px;
     font-weight: 700;
 }
-
 
 .fx {
     position: fixed;
@@ -359,7 +335,6 @@ li.new {
     animation: pop .35s ease-out;
 }
 
-
 .petal {
     position: fixed;
     top: -30px;
@@ -379,7 +354,6 @@ li.new {
         opacity: .9;
     }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
     .bar i {
