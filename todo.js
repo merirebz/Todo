@@ -1,22 +1,3 @@
-/*
-const CATS={Courrier:'--c1',Réunions:'--c2',Appels:'--c3',Autre:'--c5'};
-const FILTERS=[['all','Toutes'],['today','Aujourd’hui'],['late','En retard'],['done','Terminées']];
-let tasks=[],filter='all';
-try{tasks=JSON.parse(localStorage.getItem('tasks')||'[]')}catch(e){tasks=[]}
-const save=()=>{try{localStorage.setItem('tasks',JSON.stringify(tasks))}catch(e){}};
-const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const $=id=>document.getElementById(id);
-$('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function render(){
-  const t0=iso(new Date());
-  const open=tasks.filter(t=>!t.done);
-
-
-render();*/
-
-
-
 const $ = id => document.getElementById(id);
 
 const FILTERS = [
