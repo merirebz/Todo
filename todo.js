@@ -11,29 +11,7 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 function render(){
   const t0=iso(new Date());
   const open=tasks.filter(t=>!t.done);
-  $('sTodo').textContent=open.length;
-  $('sToday').textContent=open.filter(t=>t.due===t0).length;
-  $('sLate').textContent=open.filter(t=>t.due&&t.due<t0).length;
-  $('filters').innerHTML=FILTERS.map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join('');
-  const rank={haute:0,normale:1,basse:2};
-  let v=tasks.filter(t=>filter==='done'?t.done:filter==='all'||(!t.done&&((filter==='today'&&t.due===t0)||(filter==='late'&&t.due&&t.due<t0))));
-  v.sort((a,b)=>(a.done-b.done)||((a.due||'9')<(b.due||'9')?-1:(a.due||'9')>(b.due||'9')?1:a.id-b.id));
-  $('list').innerHTML=v.length?v.map(t=>{
-    const late=!t.done&&t.due&&t.due<t0;
-    const d=t.due?new Date(t.due+'T00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
-    return `<li class="${t.done?'done':''}" style="--cc:var(--c1)" data-id="${t.id}">
-<input type="checkbox" ${t.done?'checked':''} aria-label="Terminer">
-<div class="body"><div class="title">${esc(t.title)}</div>
-<div class="meta">${d?(late?'<span class="late">en retard – '+d+'</span>':'Pour le '+d):'Sans date'}</div></div>
-<button class="del" aria-label="Supprimer">×</button></li>`}).join(''):`<li class="empty" style="border:0;background:none;display:block">${filter==='done'?'Aucune tâche terminée.':'Rien ici. Ajoutez une tâche ci-dessus.'}</li>`;
-}
-$('f').onsubmit=e=>{e.preventDefault();
-  tasks.push({id:Date.now(),title:$('title').value.trim(),due:$('due').value,done:false});
-  save();$('title').value='';render();$('title').focus()};
-$('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filter=b.dataset.f;render()}};
-$('list').onclick=e=>{const li=e.target.closest('li[data-id]');if(!li)return;const t=tasks.find(x=>x.id==li.dataset.id);
-  if(e.target.matches('.del')){tasks=tasks.filter(x=>x!==t)}else if(e.target.matches('input')){t.done=e.target.checked}else return;
-  save();render()};
+
 
 render();*/
 
